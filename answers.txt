@@ -1,0 +1,67 @@
+
+== M1 row counts before and after
+ raw_rows  duplicates_removed  clean_orders_all_status  test_removed  cancelled  refund_rows
+   340249                3702                   325642           900       8661        10005
+
+== Checks (all three should be 0)
+ refunds_without_delivered_order  city_mismatch  night_orders_at_day_stores
+                               0              0                           0
+
+== Q1 delivered orders after cleaning
+ delivered_orders
+           316981
+
+== Q2 net GMV by city since launch
+     city     net_gmv
+Bengaluru 32123771.74
+   Mumbai 29164027.49
+ Gurugram 17017372.66
+Hyderabad 16815852.52
+
+== Q3 night share of orders since launch
+ night_share_pct
+           16.89
+
+== Q4 average order value
+period    aov
+   day 575.30
+ night 475.08
+
+== Q5 on-time percentage
+period  on_time_pct
+   day        66.58
+ night        80.31
+
+== Q6 contribution margin per order (plus a stricter version that also subtracts refunds)
+period  orders  cm_per_order  cm_after_refunds
+   day  144383         97.17             86.76
+ night   29343        -21.52            -34.44
+
+== Q7 night margin per order by city
+     city  night_orders  stores  nights  cm_per_night_order
+Hyderabad          5061       4      56              -52.14
+ Gurugram          5239       4      56              -50.65
+   Mumbai          8973       4      56               -9.41
+Bengaluru         10070       4      56               -1.77
+
+== Q8 night repeat rate
+ night_repeat_pct
+            85.72
+
+== Q9 refund rate
+period  refund_rate_pct
+   day            1.810
+ night            2.719
+
+== Q10 duplicate rows removed (orders vs refund rows)
+ total  order_rows  refund_rows
+3702.0      3579.0        123.0
+
+== Q11 raw rows stamped in UTC
+ utc_rows
+   102224
+
+== Q12 night orders per assigned user since launch
+experiment_group  users  orders  night_orders_per_user  lift_pct
+         control  20902   13589                 0.6501      0.00
+   free_delivery  21098   15754                 0.7467     14.85
