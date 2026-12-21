@@ -1,0 +1,116 @@
+
+== 1a sample ratio (expected 50/50)
+{'control': 20902, 'free_delivery': 21098}  p = 0.339
+
+== 1b pre-launch balance
+         metric   control      free     diff   ci_low  ci_high  lift_pct p_value
+orders per user    3.4141    3.4076  -0.0065  -0.0648   0.0517     -0.19   0.826
+  % who ordered    0.8577    0.8682   0.0105   0.0039   0.0171      1.23 0.00173
+   GMV per user 1972.9106 1961.7794 -11.1312 -46.1879  23.9255     -0.56   0.534
+     signup day   13.4312   16.3828   2.9516   0.7419   5.1614     21.98 0.00884
+
+== 1c city mix
+     city  control  free_delivery
+Bengaluru     7119           7255
+ Gurugram     3798           3729
+Hyderabad     3731           3727
+   Mumbai     6254           6387
+p = 0.492
+
+== 2 delivery fee charged since launch
+experiment_group period  orders  avg_fee  pct_free
+         control    day   71512     15.0       0.0
+         control  night   13589     25.0       0.0
+   free_delivery    day   72871     15.0       0.0
+   free_delivery  night   15754      0.0     100.0
+
+== 3 effect of free delivery (margin is before the fixed store cost)
+                           metric  control     free     diff   ci_low  ci_high  lift_pct  p_value
+night conversion (share of users)   0.2118   0.2153   0.0035  -0.0043   0.0114      1.67    0.377
+            night orders per user   0.6501   0.7467   0.0966   0.0670   0.1262     14.85 1.64e-10
+                        night AOV 474.5427 475.5359   0.9932  -4.2066   6.1930      0.21    0.708
+           night margin per order  61.9853  37.2584 -24.7269 -25.8681 -23.5857    -39.89        0
+            night margin per user  40.2984  27.8211 -12.4774 -14.1554 -10.7993    -30.96 4.11e-48
+              day orders per user   3.4213   3.4539   0.0326  -0.0260   0.0912      0.95    0.275
+            total margin per user 371.8357 364.3706  -7.4650 -13.7720  -1.1580     -2.01   0.0203
+
+== 4a night orders per user by week
+metric  control   free    diff  ci_low  ci_high  lift_pct  p_value
+week 1   0.0794 0.1084  0.0290  0.0222   0.0358     36.57 5.44e-17
+week 2   0.0789 0.1003  0.0214  0.0149   0.0280     27.19 1.29e-10
+week 3   0.0851 0.0954  0.0103  0.0037   0.0169     12.05  0.00233
+week 4   0.0790 0.0904  0.0114  0.0051   0.0177     14.42 0.000378
+week 5   0.0801 0.0883  0.0082  0.0019   0.0145     10.19   0.0112
+week 6   0.0815 0.0917  0.0102  0.0038   0.0166     12.51  0.00174
+week 7   0.0819 0.0880  0.0061 -0.0003   0.0125      7.47   0.0619
+week 8   0.0843 0.0842 -0.0000 -0.0063   0.0063     -0.03    0.994
+
+== 4b weeks 1-4 vs 5-8 (last row tests whether the gap changed)
+   metric  control    free    diff  ci_low  ci_high  lift_pct  p_value
+weeks 1-4   0.3224  0.3945  0.0721  0.0549   0.0893     22.37 2.19e-16
+weeks 5-8   0.3277  0.3522  0.0244  0.0080   0.0409      7.46  0.00357
+   change   0.0053 -0.0424 -0.0477 -0.0637  -0.0317       NaN 5.43e-09
+
+== 5 margin per order by city and hour band, since launch
+     city              band  orders   gmv  discount  net_rev  rider  packaging  store  margin
+      ALL     1 night 00-04   29343 475.1      10.8    113.7   58.0        7.0   70.2  -21.52
+      ALL   2 morning 06-12   30545 573.5      11.6    138.6   34.0        7.0    0.0   97.61
+      ALL 3 afternoon 12-17   39435 579.4      11.7    139.9   34.0        7.0    0.0   98.88
+      ALL   4 evening 17-24   74403 573.9      11.8    138.7   35.6        7.0    0.0   96.09
+Bengaluru     1 night 00-04   10070 477.3      10.7    114.4   58.0        7.0   51.2   -1.77
+Bengaluru   2 morning 06-12   10267 573.5      11.3    138.7   34.0        7.0    0.0   97.70
+Bengaluru 3 afternoon 12-17   13182 582.6      12.1    140.5   34.0        7.0    0.0   99.50
+Bengaluru   4 evening 17-24   25230 570.5      11.7    137.9   35.6        7.0    0.0   95.38
+ Gurugram     1 night 00-04    5239 471.4      10.9    112.7   58.0        7.0   98.3  -50.65
+ Gurugram   2 morning 06-12    5413 576.0      11.8    139.1   34.0        7.0    0.0   98.12
+ Gurugram 3 afternoon 12-17    7121 581.7      12.0    140.3   34.0        7.0    0.0   99.33
+ Gurugram   4 evening 17-24   13236 575.9      11.9    139.1   35.6        7.0    0.0   96.50
+Hyderabad     1 night 00-04    5061 478.2      11.1    114.7   58.0        7.0  101.8  -52.14
+Hyderabad   2 morning 06-12    5523 570.7      11.8    137.9   34.0        7.0    0.0   96.94
+Hyderabad 3 afternoon 12-17    7035 575.4      11.3    139.1   34.0        7.0    0.0   98.11
+Hyderabad   4 evening 17-24   13023 576.9      12.1    139.3   35.6        7.0    0.0   96.69
+   Mumbai     1 night 00-04    8973 472.9      10.8    113.0   58.0        7.0   57.4   -9.41
+   Mumbai   2 morning 06-12    9342 573.7      11.8    138.6   34.0        7.0    0.0   97.62
+   Mumbai 3 afternoon 12-17   12097 576.8      11.4    139.4   34.0        7.0    0.0   98.39
+   Mumbai   4 evening 17-24   22914 574.7      11.7    138.9   35.6        7.0    0.0   96.29
+
+== 6 night hours, before store cost
+ hr  orders  rider  margin_before_store
+  0   12281   58.0                48.85
+  1    8796   58.0                48.20
+  2    5303   58.0                48.93
+  3    2963   58.0                49.24
+
+== 7 night-enabled stores
+store_id      city  night_orders  per_night  total_margin
+  SHYD00 Hyderabad          1260       22.5      -67813.0
+  SGUR01  Gurugram          1340       23.9      -67437.0
+  SGUR00  Gurugram          1269       22.7      -67417.0
+  SHYD02 Hyderabad          1240       22.1      -67021.0
+  SGUR03  Gurugram          1322       23.6      -66292.0
+  SHYD01 Hyderabad          1263       22.6      -66070.0
+  SGUR02  Gurugram          1308       23.4      -64235.0
+  SHYD03 Hyderabad          1298       23.2      -62992.0
+  SMUM03    Mumbai          2245       40.1      -26061.0
+  SMUM01    Mumbai          2248       40.1      -21990.0
+  SMUM00    Mumbai          2169       38.7      -21833.0
+  SMUM02    Mumbai          2311       41.3      -14538.0
+  SBEN02 Bengaluru          2494       44.5       -6856.0
+  SBEN00 Bengaluru          2517       44.9       -5953.0
+  SBEN03 Bengaluru          2471       44.1       -5644.0
+  SBEN01 Bengaluru          2588       46.2         637.0
+
+== 8 adjusted effects (free minus control)
+      metric  adjusted_diff   ci_low  ci_high  p_value
+night_orders         0.0969   0.0673   0.1266 1.47e-10
+    night_cm       -12.4928 -14.1722 -10.8135 3.74e-48
+    total_cm        -7.1217 -12.2973  -1.9461    0.007
+       early         0.0724   0.0551   0.0896 1.86e-16
+        late         0.0246   0.0081   0.0410  0.00343
+
+== 9 night profit by city: today vs no free delivery
+     city  today_profit  orders_per_store_night  no_free_delivery_profit
+Bengaluru      -17816.0                    42.4                  72585.0
+   Mumbai      -84422.0                    36.5                  -9080.0
+Hyderabad     -263896.0                    21.6                -209280.0
+ Gurugram     -265380.0                    21.4                -222490.0
