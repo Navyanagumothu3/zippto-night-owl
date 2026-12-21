@@ -1,0 +1,66 @@
+
+== 1 rows and ids
+ n_rows    ids
+ 340249 336547
+
+== 2 timestamp formats by source
+source_system                  fmt  n_rows             first_ts              last_ts
+          app  9999-99-99 99:99:99  238025  2026-08-03 06:00:31  2026-11-23 04:33:26
+   legacy_pos 9999-99-99T99:99:99Z  102224 2026-08-03T00:30:34Z 2026-11-22T23:33:47Z
+
+== 3 status and gmv range
+   status  n_rows  min_gmv  max_gmv
+CANCELLED    8793     1.00  3243.64
+DELIVERED  321328     1.00  4088.40
+ REFUNDED   10128 -3166.67   -24.55
+
+== 4 city spellings
+        city  n_rows
+       [BLR]   11501
+ [Bangalore]   11578
+ [Bengaluru]   80300
+    [Bombay]   15687
+   [Gurgaon]    9228
+  [Gurugram]   42640
+       [Hyd]    9035
+ [Hyderabad]   42111
+    [Mumbai]   72839
+[bengaluru ]   11624
+  [gurugram]    9088
+[hyderabad ]    9041
+    [mumbai]   15577
+
+== 5 test flag
+is_test  n_rows  customers  min_gmv  max_gmv
+  False  339332      40402 -3166.67   4088.4
+   True     917          1     1.00      1.0
+
+== 6 exact duplicate rows
+ extra_rows
+       1133
+
+== 7 repeated order ids (refunds excluded): what differs
+ ids  extra_rows  diff_customer  diff_time  diff_city  diff_source  diff_status  diff_gmv
+3579      3579.0              0       1497       1739         1497            0         0
+
+== 8 refunds
+ refund_rows   ids  no_delivered_parent  time_differs_from_parent
+       10128 10005                10128                         0
+
+== 9 integrity checks
+ unknown_customer  unknown_store  unknown_rider  delivered_no_minutes  non_positive_gmv  discount_over_gmv
+              917              0              0                     0                 0                171
+
+== 10 order city vs store city
+ mismatched
+      57029
+
+== 11 experiment and stores
+experiment_group  users    first_a     last_a
+         control  20902 2026-09-28 2026-09-28
+   free_delivery  21098 2026-09-28 2026-09-28
+
+== 12 night-enabled stores
+night_enabled  stores
+        False      12
+         True      16
