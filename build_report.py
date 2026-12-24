@@ -45,7 +45,7 @@ s += [P("Zippto Night Owl: are late-night orders making or losing money?", TT),
         "daytime orders did not move, and night margin per user fell 31%."),
       P("<b>Decision:</b> stop free night delivery now; close nights in Gurugram and Hyderabad; keep Bengaluru and Mumbai nights on a four-week trial with the delivery fee charged. "
         "Projected result: about +Rs 0.64 lakh over 8 weeks against -Rs 6.3 lakh today (section 6)."),
-      P("Contents: 1 data quality, 2 unit economics, 3 the 12 answers, 4 experiment, 5 dashboard, 6 CFO memo, 7 AI judgment, appendix with all SQL.", SM)]
+      P("Contents: 1 data quality, 2 unit economics, 3 the 12 answers, 4 experiment, 5 dashboard, 6 CFO memo, 7 AI judgment, 8 bonus analyses, appendix with all SQL.", SM)]
 
 # ---------------- M1 ----------------
 s += [P("1. Data quality (M1)", H1),
@@ -201,25 +201,52 @@ s.append(table([
 s += [Spacer(1, 3), P("Risks", H2),
       *bullets(["The projection assumes that when the fee is charged, everyone behaves like today's control group, and that costs do not change. Only Rs 0 and Rs 25 were tested.",
                 "Eight weeks of data. The novelty fade is clear, but I cannot see a longer-run habit.",
-                "Closing Gurugram and Hyderabad nights may cost some daytime orders from night users. I did not test this and recommend measuring it on the closed stores.",
+                "Closing Gurugram and Hyderabad nights could cost some daytime orders. Night customers did not order more by day after launch (section 8), so a large halo is unlikely, but the effect of closing a store is untested; measure it on the closed stores.",
                 "Mumbai is at breakeven (36.5 orders against about 37 needed). A small drop in demand makes it a loss, so the trial needs a stop rule.",
                 "Refunds are higher at night (2.7% against 1.8%). The cost sheet ignores refunds; counting them makes night about Rs 13 per order worse."])]
 
 # ---------------- M7 ----------------
 s.append(PageBreak())
 s += [P("7. AI judgment (M7)", H1),
-      P("<b>Where AI helped.</b> I used Claude to write the SQL and Python for the audit, cleaning, the 12 questions, the experiment tests and the dashboard, and to explain each step so I could follow it. "
-        "It was quickest on repetitive code and on pointing out the traps in the brief: UTC against IST at midnight, store-nights with no orders, and users rather than orders as the unit for the experiment."),
-      P("<b>How I checked it.</b>"),
-      *bullets(["The row bridge adds up from 340,249 raw rows to 316,981 delivered orders, and the three integrity checks return zero.",
-                "Night orders since launch are 29,343 in the margin query and also 13,589 + 15,754 in the experiment query.",
-                "After the UTC fix, every repeated order has identical timestamps, which would not happen with a wrong offset.",
-                "The dashboard, built separately from the SQL, reproduces the Q6 margins (-21.52 and 97.17).",
-                "The regression-adjusted experiment results match the raw differences."]),
-      P("<b>Where AI was wrong.</b> The first audit assumed refund rows share the order_id of the order they refund, so it reported that none of the 10,128 refunds matched an order. "
-        "Looking at sample rows showed refund ids end in -R, which would have left refunds out of net GMV and the refund rate. I fixed the join in clean.sql. "
-        "A second slip: the experiment table printed a lift of -898% for a change in weeks 1-4 against 5-8, which is a percentage of a number near zero and means nothing; I removed that column for that row."),
-      P("<b>Note for the reader.</b> Every number in this report comes from the queries in the repository and can be reproduced by running run.py and experiment.py on the dataset.", SM)]
+      P("<b>Where AI helped.</b> I worked with Claude throughout, as one works with a pair-programmer. It drafted the SQL and Python for the audit, the cleaning pipeline, "
+        "the twelve answers, the experiment tests and the dashboard, and it explained each step so that I could run it, read it and question it. Its greatest value was speed on repetitive code, "
+        "and an early warning about the traps hidden in the brief: UTC against IST at the midnight boundary, store-nights with no orders, and the need to treat users, not orders, as the unit of the experiment."),
+      P("<b>How I checked it.</b> I ran every script myself on the full dataset and compared each output with independent checks instead of trusting the code on its face:"),
+      *bullets(["The row bridge reconciles exactly, from 340,249 raw rows to 316,981 delivered orders, and the three integrity checks (refunds without an order, city mismatches, night orders at day-only stores) all return zero.",
+                "Night orders since launch come to 29,343 in the margin query and to 13,589 + 15,754 in the experiment query, two separate calculations that agree.",
+                "After the UTC correction every duplicated order carries an identical timestamp, which could not happen with a wrong offset.",
+                "The dashboard, which computes margin independently of the SQL, reproduces the Q6 figures (-21.52 and 97.17).",
+                "The regression-adjusted experiment estimates agree with the raw differences, so the small pre-launch imbalance does not drive the result."]),
+      P("<b>Where AI was wrong.</b> The first audit assumed that a refund row shares the order_id of the order it refunds, so it reported that none of the 10,128 refunds matched an order. "
+        "Reading sample rows showed that refund ids carry a -R suffix. Left uncorrected, this would have omitted every refund from net GMV and the refund rate. I corrected the join in clean.sql, "
+        "and the final check confirms that all 10,005 distinct refunds now match a delivered order. A second, smaller slip: the experiment table printed a lift of -898% for the change between "
+        "weeks 1-4 and weeks 5-8. A percentage of a number close to zero is meaningless, so I suppressed it for that row."),
+      P("<b>What I would not delegate.</b> The decision itself. The model can compute a margin, but whether to close a city depends on judgment about risk, which is why the memo states its assumptions and the evidence that would change the recommendation.", B),
+      P("Every number in this report comes from the queries in the repository and can be reproduced by running run.py and experiment.py on the dataset.", SM)]
+
+# ---------------- Bonus ----------------
+s += [P("8. Bonus analyses", H1),
+      P("Do night users also order more during the day?", H2),
+      P("The 8,968 users who ordered at night after launch placed 3.454 day orders in the eight weeks before launch and 3.439 in the eight weeks after (a change of -0.015). "
+        "Everyone else went from 3.399 to 3.437 (+0.038). The difference in change is -0.053 day orders per user (95% CI -0.114 to +0.008, p = 0.09). "
+        "There is no evidence of a daytime halo; if anything the shift is slightly the other way, and not significant. "
+        "The randomised test says the same: free delivery raised night orders by 15%, yet day orders per user rose by only 0.033 (CI -0.026 to +0.091, p = 0.28), so the extra night orders did not bring extra day orders. "
+        "The first comparison is observational, because night users choose themselves; the second is causal, but only for free delivery."),
+      P("Four-week night demand forecast", H2),
+      P("Method: a straight-line trend per city fitted to weekly night orders in weeks 11 to 16, after the novelty fade, with 80% prediction intervals. "
+        "It assumes the current policy continues. By week 8 the two experiment groups ordered at the same rate, so this is close to what a fee-for-all policy would give.")]
+s.append(table([
+    [head("Night orders"), head("Week 17 (23 Nov)"), head("Week 18"), head("Week 19"), head("Week 20 (14 Dec)"), head("4-week total"), head("Last 4 weeks, per week")],
+    ["All cities", "3,491", "3,458", "3,425", "3,393", "<b>13,767</b>", "3,570"],
+    ["Bengaluru", "1,168", "1,151", "1,133", "1,115", "4,567", "1,211"],
+    ["Mumbai", "1,111", "1,113", "1,115", "1,117", "4,456", "1,104"],
+    ["Gurugram", "622", "613", "605", "596", "2,436", "642"],
+    ["Hyderabad", "590", "581", "573", "564", "2,308", "613"]],
+    [28, 26, 20, 20, 26, 24, 26]))
+s += [Spacer(1, 4),
+      P("The total drifts from about 3,490 to 3,390 orders a week, below the recent 3,570, because Bengaluru, Gurugram and Hyderabad are falling by about 1.5% a week while Mumbai is flat. "
+        "The 80% range for all cities is 3,311 to 3,670 in week 17 and 3,144 to 3,641 in week 20. Limits: only six weekly points per city, so the intervals are approximate; no holiday seasonality can be estimated; "
+        "and the data ends on 22 November, so these weeks cannot be checked against actuals here.")]
 
 # ---------------- Appendix ----------------
 s.append(PageBreak())

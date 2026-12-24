@@ -19,6 +19,7 @@ Night orders lose Rs 21.52 each (day orders earn Rs 97.17) because every night s
 | `questions.sql` | The 12 business questions and the row-count checks |
 | `run.py` | Runs `clean.sql` and `questions.sql` (output saved in `answers.txt`) |
 | `experiment.py` | Randomisation checks, effects with 95% intervals, novelty by week, adjusted estimates, margin by hour band and city, scenario by city (output in `experiment.txt`) |
+| `bonus.py` | Bonus: do night users order more by day, and a 4-week night demand forecast (output in `bonus.txt`) |
 | `export.py` | Writes `dashboard_orders.parquet` for the dashboard |
 | `app.py` | Streamlit dashboard |
 | `build_report.py` | Builds `report.pdf` |
