@@ -1,0 +1,53 @@
+
+== B1a day orders per user, 8 weeks before and after launch
+    segment  users  day_orders_before  day_orders_after  change
+night users   8968              3.454             3.439  -0.015
+other users  33032              3.399             3.437   0.038
+
+== B1b difference in change (night users minus other users)
+-0.053 day orders per user, 95% CI -0.114 to 0.008, p = 0.0889
+
+== B1c randomised check: day orders per user after launch, free delivery minus control
+0.033, 95% CI -0.026 to 0.091, p = 0.275
+
+== B2a weekly night orders, history
+ week  All cities  Bengaluru  Gurugram  Hyderabad  Mumbai
+    9        3946       1387       642        697    1220
+   10        3766       1302       687        649    1128
+   11        3791       1316       686        656    1133
+   12        3560       1221       657        608    1074
+   13        3538       1230       632        614    1062
+   14        3637       1217       654        629    1137
+   15        3567       1174       662        623    1108
+   16        3538       1223       619        585    1111
+
+== B2b forecast of night orders for the next 4 weeks (80% prediction interval)
+      city  week     starts  forecast  low_80  high_80  last_4_week_avg
+All cities    17 2026-11-23      3491    3311     3670             3570
+All cities    18 2026-11-30      3458    3258     3658             3570
+All cities    19 2026-12-07      3425    3202     3649             3570
+All cities    20 2026-12-14      3393    3144     3641             3570
+ Bengaluru    17 2026-11-23      1168    1092     1245             1211
+ Bengaluru    18 2026-11-30      1151    1065     1236             1211
+ Bengaluru    19 2026-12-07      1133    1037     1228             1211
+ Bengaluru    20 2026-12-14      1115    1009     1221             1211
+  Gurugram    17 2026-11-23       622     581      662              642
+  Gurugram    18 2026-11-30       613     568      659              642
+  Gurugram    19 2026-12-07       605     554      655              642
+  Gurugram    20 2026-12-14       596     540      653              642
+ Hyderabad    17 2026-11-23       590     549      631              613
+ Hyderabad    18 2026-11-30       581     535      627              613
+ Hyderabad    19 2026-12-07       573     522      624              613
+ Hyderabad    20 2026-12-14       564     507      621              613
+    Mumbai    17 2026-11-23      1111    1040     1182             1104
+    Mumbai    18 2026-11-30      1113    1034     1192             1104
+    Mumbai    19 2026-12-07      1115    1026     1203             1104
+    Mumbai    20 2026-12-14      1117    1018     1215             1104
+
+== B2c four-week totals
+      city  four_week_total
+All cities            13767
+ Bengaluru             4567
+  Gurugram             2436
+ Hyderabad             2308
+    Mumbai             4456
